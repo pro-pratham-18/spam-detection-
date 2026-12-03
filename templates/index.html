@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpamShield AI | Intelligent Spam Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --blue-light: #eff6ff;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 9%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .logo-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-btn {
+            padding: 11px 19px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-links .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 105px 20px 75px;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #bfdbfe;
+            filter: blur(130px);
+            opacity: 0.45;
+            border-radius: 50%;
+            top: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 17px;
+            border: 1px solid #bfdbfe;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 28px;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            font-weight: 800;
+            letter-spacing: -2.5px;
+            line-height: 1.15;
+            margin-bottom: 23px;
+            color: #172033;
+        }
+
+        .gradient-text {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 55px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat strong {
+            color: #172033;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* DETECTOR */
+
+        .main-section {
+            padding: 35px 20px 95px;
+        }
+
+        .detector {
+            max-width: 820px;
+            margin: auto;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+        }
+
+        .detector-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .detector-heading h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+            color: #172033;
+        }
+
+        .detector-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .secure-tag {
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        .textarea-wrapper {
+            position: relative;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            outline: none;
+            padding: 20px;
+            padding-bottom: 43px;
+            color: #172033;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.7;
+            transition: 0.3s;
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .char-count {
+            position: absolute;
+            bottom: 15px;
+            right: 17px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .sample-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 22px 0 13px;
+        }
+
+        .sample-heading span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .sample-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sample-btn {
+            padding: 9px 13px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sample-btn:hover {
+            background: #dbeafe;
+            border-color: #60a5fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .analyze-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+        }
+
+        .clear-btn {
+            padding: 15px 22px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: #475569;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: #f1f5f9;
+        }
+
+        /* RESULT */
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            animation: appear 0.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .spam {
+            background: #fff7f7;
+            border: 1px solid #fecaca;
+        }
+
+        .safe {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .result-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .spam .result-icon {
+            background: #fee2e2;
+        }
+
+        .safe .result-icon {
+            background: #dcfce7;
+        }
+
+        .result h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .spam h2 {
+            color: #dc2626;
+        }
+
+        .safe h2 {
+            color: #15803d;
+        }
+
+        .result-top p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .confidence-box {
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+            padding-top: 18px;
+        }
+
+        .confidence-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .confidence-info span:first-child {
+            color: #64748b;
+        }
+
+        .confidence-info span:last-child {
+            color: #172033;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 1s ease;
+        }
+
+        .error {
+            margin-top: 15px;
+            padding: 13px;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 85px 9%;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-bottom: 13px;
+            color: #172033;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .feature-card {
+            padding: 28px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #93c5fd;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.07);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            background: #eff6ff;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #172033;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 9%;
+            background: #f1f5f9;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .features-section {
+                padding: 70px 5%;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                height: 68px;
+                padding: 0 18px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-links .nav-btn {
+                padding: 9px 11px;
+            }
+
+            .hero {
+                padding-top: 75px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .detector {
+                padding: 23px 18px;
+            }
+
+            .detector-heading {
+                align-items: flex-start;
+            }
+
+            .secure-tag {
+                font-size: 9px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .clear-btn {
+                padding: 14px;
+            }
+
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            SpamShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#detector" class="nav-btn">Try Detector →</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="badge">
+            <span class="badge-dot"></span>
+            INTELLIGENT MESSAGE SECURITY
+        </div>
+
+        <h1>
+            Detect Spam.<br>
+            <span class="gradient-text">Stay Protected.</span>
+        </h1>
+
+        <p>
+            Experience smarter message security with machine learning.
+            Analyze SMS messages instantly and identify potentially
+            unwanted or fraudulent messages.
+        </p>
+
+        <div class="hero-stats">
+
+            <div class="stat">
+                <strong>AI Powered</strong>
+                Machine Learning
+            </div>
+
+            <div class="stat">
+                <strong>Instant</strong>
+                Message Analysis
+            </div>
+
+            <div class="stat">
+                <strong>Smart</strong>
+                Spam Classification
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DETECTOR SECTION -->
+
+    <section class="main-section" id="detector">
+
+        <div class="detector">
+
+            <div class="detector-heading">
+
+                <div>
+                    <h2>Message Analyzer</h2>
+                    <p>Paste your message below to analyze its content.</p>
+                </div>
+
+                <div class="secure-tag">
+                    ● AI DETECTION
+                </div>
+
+            </div>
+
+            <form method="POST">
+
+                <label class="input-label" for="message">
+                    Enter Your SMS Message
+                </label>
+
+                <div class="textarea-wrapper">
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        maxlength="5000"
+                        placeholder="Example: Congratulations! You have won a free prize. Click here to claim..."
+                        required>{{ message }}</textarea>
+
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 5000
+                    </div>
+
+                </div>
+
+                <div class="sample-heading">
+                    <span>Try sample messages</span>
+                    <span>Quick testing</span>
+                </div>
+
+                <div class="sample-buttons">
+
+                    <button type="button" class="sample-btn"
+                        onclick="setSample('spam')">
+                        ⚠️ Spam Sample
+                    </button>
+
+                    <button type="button" class="sample-btn"
+                        onclick="setSample('safe')">
+                        ✓ Normal Sample
+                    </button>
+
+                </div>
+
+                <div class="action-buttons">
+
+                    <button type="submit" class="analyze-btn">
+                        ✨ Analyze Message
+                    </button>
+
+                    <button type="button" class="clear-btn"
+                        onclick="clearMessage()">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if error %}
+
+            <div class="error">
+                ⚠️ {{ error }}
+            </div>
+
+            {% endif %}
+
+            {% if prediction %}
+
+            <div class="result {% if prediction == 'Spam' %}spam{% else %}safe{% endif %}">
+
+                <div class="result-top">
+
+                    <div class="result-icon">
+                        {% if prediction == 'Spam' %}
+                            ⚠️
+                        {% else %}
+                            ✅
+                        {% endif %}
+                    </div>
+
+                    <div>
+
+                        {% if prediction == 'Spam' %}
+
+                            <h2>Spam Detected</h2>
+                            <p>This message has been classified as potentially unwanted.</p>
+
+                        {% else %}
+
+                            <h2>Message Looks Safe</h2>
+                            <p>This message has been classified as not spam.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="confidence-box">
+
+                    <div class="confidence-info">
+                        <span>Prediction Probability</span>
+                        <span>{{ confidence }}%</span>
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+    data-confidence="{{ confidence }}">
+</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+
+            <h2>Why <span class="gradient-text">SpamShield AI?</span></h2>
+
+            <p>
+                Intelligent technology designed to make message
+                analysis simple, fast and accessible.
+            </p>
+
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Machine Learning</h3>
+                <p>
+                    Powered by a trained Multinomial Naive Bayes
+                    classifier to identify spam messages.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Detection</h3>
+                <p>
+                    Analyze SMS messages and receive classification
+                    results within seconds.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Text Analysis</h3>
+                <p>
+                    Uses TF-IDF vectorization to transform text
+                    messages into numerical features for prediction.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Model Evaluation</h3>
+                <p>
+                    Evaluate model performance using accuracy,
+                    precision, recall and F1-score.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Smart Classification</h3>
+                <p>
+                    Classifies incoming text into two categories:
+                    Spam and Ham (Not Spam).
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Simple Interface</h3>
+                <p>
+                    A clean and responsive interface makes
+                    message testing easy on desktop and mobile.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">
+            🛡️ SpamShield AI
+        </div>
+
+        <p>
+            Machine Learning Based Spam Message Detection
+        </p>
+
+        <p>
+            © 2026 SpamShield AI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const textarea = document.getElementById("message");
+        const charCount = document.getElementById("charCount");
+
+        function updateCount() {
+            charCount.textContent = textarea.value.length;
+        }
+
+        textarea.addEventListener("input", updateCount);
+
+        updateCount();
+
+        function setSample(type) {
+
+            if (type === "spam") {
+
+                textarea.value =
+                    "CONGRATULATIONS! You have won a FREE iPhone! Claim your prize now. Click here to collect your reward. Limited offer!";
+
+            } else {
+
+                textarea.value =
+                    "Hey, are we still meeting tomorrow at 10 AM? Let me know if you are available.";
+
+            }
+
+            updateCount();
+            textarea.focus();
+        }
+
+        function clearMessage() {
+
+            textarea.value = "";
+            updateCount();
+            textarea.focus();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
